@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f1ed">
+<title>УльЯна — салон красоты в Яровом</title>
+<style>
+:root{--ink:#302725;--muted:#81736d;--rose:#b97975;--rose-dark:#965c59;--cream:#f7f1ed;--paper:#fffdfb;--line:#eaded8;--green:#647d68}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#f7f1edeb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:.02em}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-top:-4px}
+.links{display:flex;gap:25px;font-size:14px;color:#625550}.links a:hover{color:var(--rose-dark)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--rose);color:white;padding:13px 22px;font-weight:600;cursor:pointer;transition:.2s}.nav-cta:hover,.btn:hover{background:var(--rose-dark);transform:translateY(-1px)}
+.hero{padding:74px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}.eyebrow{color:var(--rose-dark);text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:700}.hero h1{font:clamp(48px,7vw,82px)/.98 Georgia,serif;font-weight:400;margin:18px 0}.hero p{max-width:490px;color:var(--muted);font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.secondary{background:transparent;color:var(--ink);border:1px solid #cdbbb3}.rating{margin-top:27px;color:var(--muted);font-size:14px}.stars{color:#c68d45;letter-spacing:3px;font-size:18px;margin-right:8px}
+.hero-art{min-height:440px;position:relative;border-radius:48% 48% 22px 22px;overflow:hidden;background:linear-gradient(145deg,#d9b8ad,#a66f6d 52%,#6e5650);display:flex;align-items:center;justify-content:center}.hero-art:before{content:"";position:absolute;width:72%;height:90%;left:14%;bottom:-12%;border-radius:50% 50% 0 0;background:linear-gradient(145deg,#f1d8ce,#b67f78 60%,#6b4d48);box-shadow:inset -28px 0 45px #69494455}.hero-art:after{content:"";position:absolute;width:47%;height:64%;left:27%;top:13%;border-radius:48% 48% 43% 43%;background:linear-gradient(120deg,#f3d9ce,#c58f83 55%,#8d5d58);box-shadow:inset -18px -8px 28px #69494455}.art-label{position:absolute;z-index:2;bottom:25px;left:25px;color:white;font:italic 24px Georgia,serif;text-shadow:0 2px 8px #3b242488}
+.section{padding:70px 0}.section-head{text-align:center;margin-bottom:34px}.section h2{font:clamp(34px,5vw,48px) Georgia,serif;font-weight:400;margin:8px 0}.sub{color:var(--muted);max-width:570px;margin:0 auto}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.service{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:27px;display:flex;gap:20px;align-items:center}.service-icon{width:76px;height:76px;border-radius:50%;background:#f1e2dc;display:grid;place-items:center;font-size:33px;flex:none}.service h3{font:25px Georgia,serif;font-weight:400;margin:0 0 5px}.service p{color:var(--muted);font-size:14px;margin:0}
+.booking{background:#332a28;color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}.booking h2{font:44px Georgia,serif;font-weight:400;margin:8px 0 14px}.booking p{color:#d0c0ba}.booking .eyebrow{color:#e5b6ae}.form{background:#fffdfb;color:var(--ink);padding:26px;border-radius:20px}.field{margin-bottom:15px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--rose)}.form .btn{width:100%}.fine{font-size:11px;color:var(--muted);margin:12px 0 0}
+.gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:14px}.tile{min-height:240px;border-radius:20px;overflow:hidden;position:relative;display:flex;align-items:end;padding:20px;color:white;background:linear-gradient(145deg,#c99a91,#76564f)}.tile:nth-child(2){background:linear-gradient(145deg,#e1c5b7,#9a7771)}.tile:nth-child(3){background:linear-gradient(145deg,#b88e82,#56423e)}.tile span{font:italic 22px Georgia,serif;text-shadow:0 2px 8px #3b242488}.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#fff5 0 13%,transparent 14%),linear-gradient(35deg,transparent 35%,#fff2 36% 37%,transparent 38%)}.tile span{position:relative}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.info{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:25px}.info h3{font:25px Georgia,serif;font-weight:400;margin:0 0 12px}.info p{margin:7px 0;color:var(--muted)}.phone{display:block;color:var(--rose-dark);font-weight:700;margin:9px 0}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.notice{font-size:12px;color:#8d7e77;margin-top:12px}
+@media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:25px}.hero-art{min-height:310px}.services{grid-template-columns:1fr}.booking{grid-template-columns:1fr;padding:28px 20px;gap:20px}.booking h2{font-size:37px}.gallery{grid-template-columns:1fr 1fr}.tile:first-child{grid-column:span 2;min-height:200px}.tile{min-height:170px}.info-grid{grid-template-columns:1fr}.section{padding:52px 0}.nav{height:65px}.nav-cta{padding:11px 16px;font-size:13px}}
+
+/* Контрастная кнопка маникюра на тёмном фоне блока записи */
+.booking-actions .btn.secondary{
+  color:#fff !important;
+  background:transparent;
+  border:1.5px solid #e8c9c4;
+  opacity:1;
+}
+.booking-actions .btn.secondary:hover{
+  color:#302725 !important;
+  background:#e8c9c4;
+  border-color:#e8c9c4;
+}
+.booking-actions .hero-actions{
+  align-items:stretch;
+}
+.booking-actions .hero-actions .btn{
+  min-height:64px;
+  text-align:center;
+  white-space:normal;
+}
+
+
+.booking-actions .btn.secondary{color:#fff!important;background:transparent;border:1.5px solid #e8c9c4;opacity:1}
+.booking-actions .btn.secondary:hover{color:#302725!important;background:#e8c9c4;border-color:#e8c9c4}
+.booking-actions .hero-actions{align-items:stretch}
+.booking-actions .hero-actions .btn{min-height:62px;text-align:center;white-space:normal}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#">УльЯна<small>салон красоты · Яровое</small></a>
+  <nav class="links"><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
+  <a class="nav-cta" href="#booking">Записаться</a>
+</div></header>
+<main>
+<section class="wrap hero">
+ <div>
+  <div class="eyebrow">Салон красоты · Яровое</div>
+  <h1>Время для<br><i>себя</i></h1>
+  <p>Уход за волосами и аккуратный маникюр в уютной атмосфере. Выберите услугу и свяжитесь со своим мастером.</p>
+  <div class="hero-actions"><a class="btn" href="#booking">Выбрать время</a><a class="btn secondary" href="#services">Наши услуги</a></div>
+  <div class="rating"><span class="stars">★★★★★</span><b>5.0</b> · 35 оценок в 2ГИС</div>
+ </div>
+ <div class="hero-art"><div class="art-label">Твоя красота — в деталях</div></div>
+</section>
+<section class="section" id="services"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Позаботимся о вас</div><h2>Наши направления</h2><p class="sub">Выберите направление — мастер поможет подобрать подходящую услугу.</p></div>
+ <div class="services">
+  <article class="service"><div class="service-icon">✂</div><div><h3>Парикмахер</h3><p>Стрижки, укладки и уход за волосами. Подробности и стоимость уточняйте у мастера.</p></div></article>
+  <article class="service"><div class="service-icon">✧</div><div><h3>Маникюр</h3><p>Маникюр и оформление ногтей. Подробности и стоимость уточняйте у мастера.</p></div></article>
+ </div>
+</div></section>
+<section class="section" id="works"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Вдохновение</div><h2>Работы мастеров</h2><p class="sub">Здесь можно разместить настоящие фотографии причёсок и маникюра из портфолио салона.</p></div>
+ <div class="gallery"><div class="tile"><span>Стиль и характер</span></div><div class="tile"><span>Детали</span></div><div class="tile"><span>Красота в мелочах</span></div></div>
+ <p class="notice">Демонстрационные блоки: перед публикацией заменить их фотографиями салона с разрешения владельца.</p>
+</div></section>
+
+<section class="section" id="reviews"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Мнение клиентов</div><h2>Нам доверяют</h2>
+ <p class="sub">По данным карточки салона в 2ГИС: высокий рейтинг и отзывы посетителей.</p></div>
+ <div class="info-grid">
+  <div class="info" style="text-align:center">
+   <div style="font:64px Georgia,serif;color:var(--rose-dark);line-height:1.1">5.0</div>
+   <div style="color:#c68d45;letter-spacing:4px;font-size:23px">★★★★★</div>
+   <p><b>35 оценок</b> в 2ГИС</p>
+  </div>
+  <div class="info" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+   <h3>Читайте мнения посетителей</h3>
+   <p>Посмотрите реальные отзывы о салоне в 2ГИС перед записью.</p>
+   <a class="btn" href="https://2gis.ru/ru_altai_krai_rwop/geo/70000001089417472" target="_blank" rel="noopener">Читать отзывы в 2ГИС ↗</a>
+   <p class="notice">Тексты отзывов не копируются в макет без проверки и разрешения.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="section" id="booking"><div class="wrap">
+ <div class="booking">
+  <div>
+   <div class="eyebrow">Планируйте удобно</div>
+   <h2>Связаться с мастером</h2>
+   <p>Выберите услугу, чтобы позвонить мастеру напрямую по телефону.</p>
+   <p><b>Важно:</b> время записи согласуйте непосредственно с мастером.</p>
+  </div>
+  <div class="booking-actions">
+   <div class="hero-actions">
+    <a class="btn" href="tel:+79236472961">Позвонить парикмахеру</a>
+    <a class="btn secondary" href="tel:+79231556237">Позвонить мастеру маникюра</a>
+   </div>
+   <p class="fine">Парикмахер: +7 923 647-29-61<br>Мастер маникюра: +7 923 155-62-37</p>
+  </div>
+ </div>
+</div></section>
+<section class="section" id="contacts"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">Будем рады видеть вас</div><h2>Контакты</h2></div>
+ <div class="info-grid">
+  <div class="info"><h3>Как нас найти</h3><p>г. Яровое, улица Гагарина, 9</p><p>Ежедневно: 10:00–20:00</p><p>По предварительной записи</p><a class="phone" href="tel:+79236472961">Парикмахер: +7 923 647-29-61</a><a class="phone" href="tel:+79231556237">Мастер маникюра: +7 923 155-62-37</a></div>
+  <div class="info"><h3>Перед визитом</h3><p>Пожалуйста, согласуйте услугу и свободное время с выбранным мастером.</p><p><a class="phone" href="https://2gis.ru/ru_altai_krai_rwop/geo/70000001089417472" target="_blank" rel="noopener">Открыть карточку в 2ГИС ↗</a></p><p>Оценка в 2ГИС: ★★★★★ 5.0 · 35 оценок</p></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 · Сайт создан Львом Антонюком</span><span>Демонстрационная версия · Запись по телефону</span></div></footer>
+<script>
+// Персональные данные через форму сайта не собираются.
+</script>
+</body></html>
